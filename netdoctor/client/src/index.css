@@ -1,0 +1,230 @@
+@import 'reactflow/dist/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --color-navy-700: 30 41 59;      /* #1e293b - crisp slate border */
+  --color-navy-800: 17 24 39;      /* #111827 - elevated card surface */
+  --color-navy-900: 15 23 42;      /* #0f172a - container surface */
+  --color-navy-950: 11 15 25;      /* #0b0f19 - deep midnight background */
+}
+
+html.light,
+html:not(.dark) {
+  color-scheme: light;
+  --color-navy-700: 226 232 240;   /* #e2e8f0 - slate hairline border */
+  --color-navy-800: 241 245 249;   /* #f1f5f9 - elevated card */
+  --color-navy-900: 255 255 255;   /* #ffffff - pure white card */
+  --color-navy-950: 248 250 252;   /* #f8fafc - light clean slate */
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--color-navy-700));
+  }
+
+  body {
+    @apply bg-navy-950 text-slate-100 selection:bg-cyan-500/25 selection:text-cyan-200 overflow-x-hidden antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-image: radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.07) 0px, transparent 40%),
+                      radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.06) 0px, transparent 40%),
+                      radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.04) 0px, transparent 50%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Light Mode Overrides */
+html.light body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  background-image: radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.05) 0px, transparent 40%),
+                    radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.04) 0px, transparent 40%);
+}
+
+html.light .text-white {
+  color: #0f172a !important;
+}
+
+html.light .text-gray-100 {
+  color: #1e293b !important;
+}
+
+html.light .text-gray-200 {
+  color: #334155 !important;
+}
+
+html.light .text-gray-300 {
+  color: #475569 !important;
+}
+
+html.light .text-gray-400 {
+  color: #64748b !important;
+}
+
+html.light .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.light .shadow-xl,
+html.light .shadow-2xl {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 10px 25px -5px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Minimalist scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+/* React Flow customizations - Minimalist Modern */
+.react-flow,
+.react-flow__background {
+  background-color: rgb(var(--color-navy-950)) !important;
+}
+
+.react-flow__background-pattern line {
+  stroke: rgba(255, 255, 255, 0.03);
+}
+
+.react-flow__background-pattern dots {
+  fill: rgba(34, 211, 238, 0.1);
+}
+
+.react-flow__controls {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background-color: rgb(var(--color-navy-900)) !important;
+}
+
+.react-flow__controls-button {
+  background: rgb(var(--color-navy-900)) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #94a3b8 !important;
+  fill: #94a3b8 !important;
+  transition: all 0.15s ease;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #22d3ee !important;
+  fill: #22d3ee !important;
+}
+
+.react-flow__minimap {
+  background-color: rgb(var(--color-navy-900)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(8, 11, 17, 0.8) !important;
+}
+
+/* React Flow in light mode */
+html.light .react-flow__background-pattern line {
+  stroke: rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light .react-flow__controls-button {
+  color: #64748b !important;
+  fill: #64748b !important;
+}
+
+html.light .react-flow__controls-button:hover {
+  background: #f1f5f9 !important;
+  color: #0891b2 !important;
+  fill: #0891b2 !important;
+}
+
+html.light .react-flow__minimap-mask {
+  fill: rgba(248, 250, 252, 0.8) !important;
+}
+
+.react-flow__minimap-node {
+  fill: #06b6d4 !important;
+  stroke: none !important;
+}
+
+.react-flow__handle {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background-color: #38bdf8 !important;
+  border: 1.5px solid rgb(var(--color-navy-900)) !important;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.4);
+  background-color: #22d3ee !important;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+  transition: stroke 0.3s ease, stroke-width 0.2s ease;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #22d3ee !important;
+  stroke-width: 3;
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 4;
+  animation: react-flow__dash 1.2s linear infinite;
+}
+
+@keyframes react-flow__dash {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Subtle modern glassmorphism */
+.glass-panel {
+  background: rgba(13, 18, 26, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}

@@ -1,0 +1,14 @@
+{
+  "name": "netdoctor-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NetDoctor Root Workspace",
+  "scripts": {
+    "dev": "npx -y concurrently -n \"server,client\" -c \"cyan,magenta\" \"npm --prefix netdoctor/server run dev\" \"npm --prefix netdoctor/client run dev\"",
+    "start": "npx -y concurrently -n \"server,client\" -c \"cyan,magenta\" \"npm --prefix netdoctor/server start\" \"npm --prefix netdoctor/client run dev\"",
+    "dev:server": "npm --prefix netdoctor/server run dev",
+    "dev:client": "npm --prefix netdoctor/client run dev",
+    "test": "npm --prefix netdoctor/server test",
+    "build": "npm --prefix netdoctor/client run build"
+  }
+}

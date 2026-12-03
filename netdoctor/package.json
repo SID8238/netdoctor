@@ -1,0 +1,14 @@
+{
+  "name": "netdoctor-mono",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NetDoctor Monorepo",
+  "scripts": {
+    "dev": "npx -y concurrently -n \"server,client\" -c \"cyan,magenta\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "start": "npx -y concurrently -n \"server,client\" -c \"cyan,magenta\" \"npm --prefix server start\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "test": "npm --prefix server test",
+    "build": "npm --prefix client run build"
+  }
+}
